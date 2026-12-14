@@ -1,5 +1,6 @@
 export type TextMetrics = {
   characterCount: number;
+  utf8ByteCount: number;
   wordCount: number;
   newlineCount: number;
   mostRepeatedWord: string | null;
@@ -29,6 +30,7 @@ export function getTextMetrics(text: string): TextMetrics {
 
   return {
     characterCount: Array.from(text).length,
+    utf8ByteCount: new TextEncoder().encode(text).length,
     wordCount: words.length,
     newlineCount: (text.match(/\n/g) ?? []).length,
     mostRepeatedWord,

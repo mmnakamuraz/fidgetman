@@ -13,6 +13,7 @@ export function Output({ metrics }: Props) {
       </div>
       <div className="metrics-grid">
         <Metric label="Characters" value={metrics.characterCount} />
+        <Metric label="UTF-8 size" value={`~${formatByteSize(metrics.utf8ByteCount)}`} />
         <Metric label="Words" value={metrics.wordCount} />
         <Metric label="Newlines" value={metrics.newlineCount} />
         <Metric
@@ -22,6 +23,11 @@ export function Output({ metrics }: Props) {
       </div>
     </section>
   );
+}
+
+function formatByteSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  return `${(bytes / 1024).toFixed(2)} KB`;
 }
 
 function Metric({ label, value }: { label: string; value: string | number }) {

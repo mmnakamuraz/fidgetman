@@ -5,6 +5,7 @@ describe('getTextMetrics', () => {
   it('returns zero counts for empty text', () => {
     expect(getTextMetrics('')).toEqual({
       characterCount: 0,
+      utf8ByteCount: 0,
       wordCount: 0,
       newlineCount: 0,
       mostRepeatedWord: null,
@@ -13,7 +14,12 @@ describe('getTextMetrics', () => {
   });
 
   it('counts Unicode code points, words, and newlines', () => {
-    expect(getTextMetrics('Hi 🌍\r\nthere!')).toMatchObject({ characterCount: 12, wordCount: 2, newlineCount: 1 });
+    expect(getTextMetrics('Hi 🌍\r\nthere!')).toMatchObject({
+      characterCount: 12,
+      utf8ByteCount: 15,
+      wordCount: 2,
+      newlineCount: 1,
+    });
   });
 
   it('finds the most repeated word case-insensitively and keeps first-occurrence spelling', () => {
