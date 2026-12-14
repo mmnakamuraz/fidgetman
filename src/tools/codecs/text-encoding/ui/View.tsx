@@ -73,7 +73,7 @@ export function View() {
           <div>
             <div className="encoding-eyebrow">CODEC TOOL</div>
             <h1>Text Encoding</h1>
-            <p>Encode and decode text with Base64 or URL encoding.</p>
+            <p>Encode and decode text with Base64, Base64URL, or URL encoding.</p>
           </div>
         </div>
         <ControlPanel
@@ -96,10 +96,14 @@ export function View() {
           />
           <Output encoding={encoding} mode={mode} value={output} error={error} copied={copied} onCopy={copyOutput} />
         </div>
-        <InfoCallout title={encoding === 'base64' ? 'UTF-8 text' : 'Single URL component'}>
+        <InfoCallout
+          title={encoding === 'base64' ? 'UTF-8 text' : encoding === 'base64url' ? 'Base64URL' : 'Single URL component'}
+        >
           {encoding === 'base64'
             ? 'Unicode characters are converted to UTF-8 bytes before Base64 encoding.'
-            : 'This encodes one string, not a URL or key/value query string. Spaces are encoded as %20.'}
+            : encoding === 'base64url'
+              ? 'Base64URL uses URL-safe characters (- and _) and omits padding. Decoding accepts optional padding.'
+              : 'This encodes one string, not a URL or key/value query string. Spaces are encoded as %20.'}
         </InfoCallout>
       </main>
       <footer className="encoding-footer">

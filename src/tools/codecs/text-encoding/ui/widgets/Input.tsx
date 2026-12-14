@@ -11,7 +11,7 @@ type InputProps = {
 };
 
 export function Input({ encoding, mode, value, onChange, onClear }: InputProps) {
-  const encodingName = encoding === 'base64' ? 'Base64' : 'URL-encoded';
+  const encodingName = encoding === 'base64' ? 'Base64' : encoding === 'base64url' ? 'Base64URL' : 'URL-encoded';
   const label = mode === 'encode' ? 'Plain text' : encodingName;
   const placeholder = mode === 'encode' ? 'Type or paste text here…' : `Paste ${encodingName} here…`;
 

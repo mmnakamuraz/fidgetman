@@ -4,6 +4,7 @@ import './ControlPanel.css';
 
 const encodingOptions = [
   { value: 'base64', label: 'Base64' },
+  { value: 'base64url', label: 'Base64URL' },
   { value: 'urlencode', label: 'URLencode' },
 ] as const;
 

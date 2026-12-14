@@ -12,7 +12,14 @@ type OutputProps = {
 };
 
 export function Output({ encoding, mode, value, error, copied, onCopy }: OutputProps) {
-  const label = mode === 'encode' ? (encoding === 'base64' ? 'Base64' : 'URL-encoded') : 'Decoded text';
+  const label =
+    mode === 'encode'
+      ? encoding === 'base64'
+        ? 'Base64'
+        : encoding === 'base64url'
+          ? 'Base64URL'
+          : 'URL-encoded'
+      : 'Decoded text';
 
   return (
     <section className="encoding-panel encoding-result-panel">
